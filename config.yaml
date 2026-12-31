@@ -1,0 +1,99 @@
+# How should a day trader pick the stocks to watch each morning, and does a 15-minute opening range breakout on
+# those stocks make money? (FTEC 6V96 Assignment 2, rebuilt after submission)
+#
+# Two kinds of settings live here.
+# 1. first_version: the universe, screener thresholds and trading rules of the script I submitted. The homework was
+#    already handed in, so these are recorded after submission to reproduce it. They are not pre-registered.
+# 2. extension and claims: written and committed before any of it was run.
+
+data:
+  bars_source: Alpaca market data API v2, consolidated (SIP) bars
+  bars_url: https://data.alpaca.markets/v2/stocks/{symbol}/bars
+  calendar_url: https://paper-api.alpaca.markets/v2/calendar
+  feed: sip
+  intraday_timeframe: 15Min
+  intraday_adjustment: split   # prices and volumes on one basis across splits; dividends do not move prices in a day
+  start: 2016-01-04            # the first year of Alpaca's SIP history
+  end: 2026-12-30              # the last full session before this rebuild
+  key_env: [APCA_API_KEY_ID, APCA_API_SECRET_KEY]   # read from the environment, never stored in the repo
+  timezone: America/New_York
+  refresh: false
+
+# ---------------- my submitted script, recorded after submission ----------------
+first_version:
+  data: Yahoo Finance via yfinance, 1 year of daily bars and 60 days of 15-minute bars, auto_adjust=True
+  run_date: 2026-08-10          # the last trade in its saved trades file; the 60-day window ends here
+  daily_days: 365
+  intraday_sessions: 60
+  candidates: [NVDA, AMD, TSLA, AAPL, MSFT, META, AMZN, GOOGL, NFLX, AVGO, PLTR, COIN, MARA, SOFI, SMCI, MSTR, ARM,
+               MU, INTC, QCOM, UBER, SHOP, CRWD, JPM, XOM, F, DIS, BABA, NIO, RBLX]
+  screener:
+    price_min: 20.0
+    price_max: 500.0
+    dollar_volume_days: 20
+    dollar_volume_min_musd: 500.0  # 20-day average dollar volume, $ millions
+    atr_days: 14
+    atr_pct_min: 2.0               # 14-day ATR as % of the last close
+    watchlist_size: 8
+    weights: {dollar_volume: 0.5, atr_pct: 0.5}   # percentile ranks among the stocks that pass
+  strategy:
+    bar_minutes: 15
+    session_start: "09:30"
+    session_last_bar: "15:45"
+    min_bars: 10
+    or_min_pct: 0.002              # opening range at least 0.2% of its close
+    or_max_atr: 0.75               # and at most 0.75 x the 14-day ATR
+    rvol_min: 1.05                 # the day's full volume over the 20-day average
+    reward_risk: 2.0
+    cost_per_side: 0.0002          # 2 bps per side, slippage and commission
+    equity_start: 100000.0
+    risk_fraction: 0.01            # risk 1% of current equity per trade, trades taken one after another
+
+# ---------------- pre-registered extension (written before running any of it) ----------------
+extension:
+  benchmark: SPY
+  # Point in time. The first version uses three things a trader does not know at 09:45:
+  #   L1 the day's full volume (known at 16:00) for the relative-volume filter,
+  #   L2 ATR and average volume that include the same day,
+  #   L3 a watchlist chosen with the last day's numbers and then traded over the 60 days before it.
+  # Each fix replaces the value with the one known at 09:45:
+  #   L1 -> the 09:30 bar's volume over its average on the prior 20 sessions (same >= 1.05 threshold),
+  #   L2 -> ATR and average dollar volume through the prior close,
+  #   L3 -> the screener rerun every morning on data through the prior close (raw prior close for the price band).
+  point_in_time_fixes: [L1, L2, L3]
+  long_sample: {start: 2016-01-04, end: 2026-12-30}
+  periods:                       # the rules and the candidate list were chosen in 2026, so I report both parts
+    history: {start: 2016-01-04, end: 2024-12-31}
+    recent: {start: 2025-01-01, end: 2026-12-30}
+  min_history_days: 21           # a stock enters the screener once it has this many daily bars (IPO and listing dates)
+  costs_per_side: [0.0002, 0.0005, 0.0010]
+  leverage:
+    notional_cap: 0.5            # per-trade notional at most 50% of equity, so 8 open trades stay within 4x day margin
+  random_direction:              # same day, same stock, same entry bar and stop distance; the side is a coin flip
+    draws: 1000
+    seed: 2026
+  bootstrap:
+    draws: 10000
+    seed: 7
+    cluster: day                 # trades on one day move together, so resample days, not trades
+  sharpe:
+    periods_per_year: 252
+    zero_days_included: true     # a day with no trade is a 0% day; the first version left those days out
+  rolling_window_sessions: 60    # same length as the first version's window
+  grid:                          # every variant run on the long sample; the base is or 15, rr 2.0, filters on
+    or_minutes: [15, 30, 60]
+    reward_risk: [1.0, 1.5, 2.0, 3.0]
+    filters: [on, off]
+  deflated_sharpe:
+    source: Bailey and Lopez de Prado (2014), The Deflated Sharpe Ratio
+    threshold: 0.95
+
+claims:
+  c1: Rerunning the first version's rules on Alpaca bars over its window, with its eight stocks, finds at least 80% of its 54 trades (same stock, day and side).
+  c2: The screener run on Alpaca daily bars as of 2026-08-10 picks the same eight stocks as the first version.
+  c3: Fixing the three look-ahead problems lowers the mean net R per trade on the first version's 60-session window.
+  c4: On the long sample with point-in-time rules, the mean net R per trade is above zero, and the 95% day-clustered bootstrap interval excludes zero.
+  c5: The breakout side beats a coin-flip side with the same entries and exits; its mean R is above the 95th percentile of the random-direction draws.
+  c6: The screener adds value; trades on that morning's watchlist earn a higher mean net R than trades on candidates left off it, and the bootstrap interval of the difference excludes zero.
+  c7: The base variant's deflated Sharpe ratio across the 24-variant grid is above 0.95.
+  c8: The first version's 60-session return is above the 90th percentile of rolling 60-session returns of the point-in-time strategy over 2016-2026.
