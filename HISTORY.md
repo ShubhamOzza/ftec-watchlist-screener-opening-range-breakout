@@ -50,3 +50,10 @@ daily return file behind the portfolio card, and the break-even cost.
 Results: 5 of 8 claims hold (c1, c2, c3, c5, c8). Point in time, 2016 to 2026: 4,939 trades, +0.015 R per trade, 95%
 interval -0.009 to +0.039; break-even 4.4 bps per side; deflated Sharpe ratio 0.53 for the base variant and 0.64 for
 the best of 24. The first version's window ranks at the 98.7% point of all 60-session windows.
+
+## Dollar amounts no longer read as math
+
+Jupyter and GitHub's notebook viewer read two dollar amounts in the same paragraph as the two ends of a formula,
+so the words between them came out in math italics with the spaces gone. `tools/make_notebook.py` now writes each
+amount with an escaped sign (`\$`), leaving code and any paragraph with real math alone. Only the markdown text
+changed; the code cells and their outputs are the ones already executed, and `--check` still passes.
