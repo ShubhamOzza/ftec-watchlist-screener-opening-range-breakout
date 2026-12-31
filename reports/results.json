@@ -1,0 +1,966 @@
+{
+ "tables": {
+  "profile": {
+   "columns": [
+    "Stock",
+    "First session",
+    "Sessions",
+    "Zero-volume bars",
+    "Broken high/low"
+   ],
+   "rows": [
+    {
+     "Stock": "NVDA",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "AMD",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "TSLA",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "AAPL",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "MSFT",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "META",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "AMZN",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "GOOGL",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "NFLX",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "AVGO",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "PLTR",
+     "First session": "2020-09-30",
+     "Sessions": "1,570",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "COIN",
+     "First session": "2021-04-14",
+     "Sessions": "1,436",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "MARA",
+     "First session": "2017-10-30",
+     "Sessions": "2,304",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "SOFI",
+     "First session": "2020-11-30",
+     "Sessions": "1,528",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "SMCI",
+     "First session": "2016-01-04",
+     "Sessions": "2,415",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "MSTR",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "ARM",
+     "First session": "2023-09-14",
+     "Sessions": "827",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "MU",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "INTC",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "QCOM",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "UBER",
+     "First session": "2019-05-10",
+     "Sessions": "1,921",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "SHOP",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "CRWD",
+     "First session": "2019-06-12",
+     "Sessions": "1,899",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "JPM",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "XOM",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "F",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "DIS",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "BABA",
+     "First session": "2016-01-04",
+     "Sessions": "2,764",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "NIO",
+     "First session": "2016-01-04",
+     "Sessions": "2,153",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    },
+    {
+     "Stock": "RBLX",
+     "First session": "2021-03-10",
+     "Sessions": "1,460",
+     "Zero-volume bars": "0",
+     "Broken high/low": "0"
+    }
+   ]
+  },
+  "ladder": {
+   "columns": [
+    "Variant",
+    "Trades",
+    "Win rate",
+    "Mean R",
+    "Return",
+    "Stocks"
+   ],
+   "rows": [
+    {
+     "Variant": "first version (all three look-ahead inputs)",
+     "Trades": "44",
+     "Win rate": "70.5%",
+     "Mean R": "0.396",
+     "Return": "18.8%",
+     "Stocks": "7"
+    },
+    {
+     "Variant": "fix L1 only (opening-bar volume)",
+     "Trades": "106",
+     "Win rate": "47.2%",
+     "Mean R": "-0.036",
+     "Return": "-3.9%",
+     "Stocks": "8"
+    },
+    {
+     "Variant": "fix L2 only (prior-day ATR and volume)",
+     "Trades": "41",
+     "Win rate": "68.3%",
+     "Mean R": "0.348",
+     "Return": "15.1%",
+     "Stocks": "7"
+    },
+    {
+     "Variant": "fix L3 only (watchlist each morning)",
+     "Trades": "41",
+     "Win rate": "61.0%",
+     "Mean R": "0.246",
+     "Return": "10.5%",
+     "Stocks": "11"
+    },
+    {
+     "Variant": "all three fixed (point in time)",
+     "Trades": "103",
+     "Win rate": "47.6%",
+     "Mean R": "-0.064",
+     "Return": "-6.6%",
+     "Stocks": "13"
+    }
+   ]
+  },
+  "periods": {
+   "columns": [
+    "Period",
+    "Trades",
+    "Win rate",
+    "Mean R",
+    "95% CI low",
+    "95% CI high",
+    "Return",
+    "Sharpe",
+    "Max drawdown"
+   ],
+   "rows": [
+    {
+     "Period": "history (2016-01-04 to 2024-12-31)",
+     "Trades": "3,977",
+     "Win rate": "49.0%",
+     "Mean R": "0.016",
+     "95% CI low": "-0.012",
+     "95% CI high": "0.043",
+     "Return": "58.9%",
+     "Sharpe": "0.37",
+     "Max drawdown": "-27.0%"
+    },
+    {
+     "Period": "recent (2025-01-02 to 2026-12-30)",
+     "Trades": "962",
+     "Win rate": "49.7%",
+     "Mean R": "0.011",
+     "95% CI low": "-0.039",
+     "95% CI high": "0.062",
+     "Return": "7.4%",
+     "Sharpe": "0.29",
+     "Max drawdown": "-29.0%"
+    }
+   ]
+  },
+  "costs": {
+   "columns": [
+    "Cost per side (bps)",
+    "Trades",
+    "Mean R",
+    "Mean return per trade (%)",
+    "Return",
+    "Sharpe"
+   ],
+   "rows": [
+    {
+     "Cost per side (bps)": "2",
+     "Trades": "4,939",
+     "Mean R": "0.015",
+     "Mean return per trade (%)": "0.048",
+     "Return": "70.8%",
+     "Sharpe": "0.36"
+    },
+    {
+     "Cost per side (bps)": "5",
+     "Trades": "4,939",
+     "Mean R": "-0.013",
+     "Mean return per trade (%)": "-0.010",
+     "Return": "-55.1%",
+     "Sharpe": "-0.31"
+    },
+    {
+     "Cost per side (bps)": "10",
+     "Trades": "4,939",
+     "Mean R": "-0.058",
+     "Mean return per trade (%)": "-0.112",
+     "Return": "-95.2%",
+     "Sharpe": "-1.45"
+    }
+   ]
+  },
+  "grid": {
+   "columns": [
+    "Opening range (min)",
+    "Target (R)",
+    "Filters",
+    "Trades",
+    "Mean R",
+    "Sharpe",
+    "Return"
+   ],
+   "rows": [
+    {
+     "Opening range (min)": "15",
+     "Target (R)": "1",
+     "Filters": "on",
+     "Trades": "4,939",
+     "Mean R": "0.015",
+     "Sharpe": "0.41",
+     "Return": "83.7%"
+    },
+    {
+     "Opening range (min)": "15",
+     "Target (R)": "1",
+     "Filters": "off",
+     "Trades": "19,364",
+     "Mean R": "0.002",
+     "Sharpe": "0.07",
+     "Return": "-44.1%"
+    },
+    {
+     "Opening range (min)": "15",
+     "Target (R)": "1.5",
+     "Filters": "on",
+     "Trades": "4,939",
+     "Mean R": "0.018",
+     "Sharpe": "0.44",
+     "Return": "99.7%"
+    },
+    {
+     "Opening range (min)": "15",
+     "Target (R)": "1.5",
+     "Filters": "off",
+     "Trades": "19,364",
+     "Mean R": "0.005",
+     "Sharpe": "0.18",
+     "Return": "-19.6%"
+    },
+    {
+     "Opening range (min)": "15",
+     "Target (R)": "2",
+     "Filters": "on",
+     "Trades": "4,939",
+     "Mean R": "0.015",
+     "Sharpe": "0.36",
+     "Return": "70.8%"
+    },
+    {
+     "Opening range (min)": "15",
+     "Target (R)": "2",
+     "Filters": "off",
+     "Trades": "19,364",
+     "Mean R": "0.007",
+     "Sharpe": "0.24",
+     "Return": "5.1%"
+    },
+    {
+     "Opening range (min)": "15",
+     "Target (R)": "3",
+     "Filters": "on",
+     "Trades": "4,939",
+     "Mean R": "0.015",
+     "Sharpe": "0.36",
+     "Return": "73.2%"
+    },
+    {
+     "Opening range (min)": "15",
+     "Target (R)": "3",
+     "Filters": "off",
+     "Trades": "19,364",
+     "Mean R": "0.006",
+     "Sharpe": "0.21",
+     "Return": "-15.8%"
+    },
+    {
+     "Opening range (min)": "30",
+     "Target (R)": "1",
+     "Filters": "on",
+     "Trades": "3,844",
+     "Mean R": "-0.000",
+     "Sharpe": "-0.01",
+     "Return": "-9.9%"
+    },
+    {
+     "Opening range (min)": "30",
+     "Target (R)": "1",
+     "Filters": "off",
+     "Trades": "18,160",
+     "Mean R": "-0.002",
+     "Sharpe": "-0.10",
+     "Return": "-64.9%"
+    },
+    {
+     "Opening range (min)": "30",
+     "Target (R)": "1.5",
+     "Filters": "on",
+     "Trades": "3,844",
+     "Mean R": "-0.002",
+     "Sharpe": "-0.04",
+     "Return": "-15.6%"
+    },
+    {
+     "Opening range (min)": "30",
+     "Target (R)": "1.5",
+     "Filters": "off",
+     "Trades": "18,160",
+     "Mean R": "-0.001",
+     "Sharpe": "-0.06",
+     "Return": "-65.5%"
+    },
+    {
+     "Opening range (min)": "30",
+     "Target (R)": "2",
+     "Filters": "on",
+     "Trades": "3,844",
+     "Mean R": "0.001",
+     "Sharpe": "0.03",
+     "Return": "-6.9%"
+    },
+    {
+     "Opening range (min)": "30",
+     "Target (R)": "2",
+     "Filters": "off",
+     "Trades": "18,160",
+     "Mean R": "0.001",
+     "Sharpe": "0.03",
+     "Return": "-52.1%"
+    },
+    {
+     "Opening range (min)": "30",
+     "Target (R)": "3",
+     "Filters": "on",
+     "Trades": "3,844",
+     "Mean R": "0.002",
+     "Sharpe": "0.06",
+     "Return": "-2.0%"
+    },
+    {
+     "Opening range (min)": "30",
+     "Target (R)": "3",
+     "Filters": "off",
+     "Trades": "18,160",
+     "Mean R": "0.001",
+     "Sharpe": "0.03",
+     "Return": "-52.6%"
+    },
+    {
+     "Opening range (min)": "60",
+     "Target (R)": "1",
+     "Filters": "on",
+     "Trades": "2,570",
+     "Mean R": "-0.004",
+     "Sharpe": "-0.11",
+     "Return": "-14.5%"
+    },
+    {
+     "Opening range (min)": "60",
+     "Target (R)": "1",
+     "Filters": "off",
+     "Trades": "15,933",
+     "Mean R": "-0.000",
+     "Sharpe": "-0.02",
+     "Return": "-39.6%"
+    },
+    {
+     "Opening range (min)": "60",
+     "Target (R)": "1.5",
+     "Filters": "on",
+     "Trades": "2,570",
+     "Mean R": "-0.002",
+     "Sharpe": "-0.05",
+     "Return": "-10.6%"
+    },
+    {
+     "Opening range (min)": "60",
+     "Target (R)": "1.5",
+     "Filters": "off",
+     "Trades": "15,933",
+     "Mean R": "0.000",
+     "Sharpe": "0.01",
+     "Return": "-36.6%"
+    },
+    {
+     "Opening range (min)": "60",
+     "Target (R)": "2",
+     "Filters": "on",
+     "Trades": "2,570",
+     "Mean R": "-0.004",
+     "Sharpe": "-0.09",
+     "Return": "-14.5%"
+    },
+    {
+     "Opening range (min)": "60",
+     "Target (R)": "2",
+     "Filters": "off",
+     "Trades": "15,933",
+     "Mean R": "0.000",
+     "Sharpe": "0.01",
+     "Return": "-37.6%"
+    },
+    {
+     "Opening range (min)": "60",
+     "Target (R)": "3",
+     "Filters": "on",
+     "Trades": "2,570",
+     "Mean R": "-0.003",
+     "Sharpe": "-0.07",
+     "Return": "-12.8%"
+    },
+    {
+     "Opening range (min)": "60",
+     "Target (R)": "3",
+     "Filters": "off",
+     "Trades": "15,933",
+     "Mean R": "0.000",
+     "Sharpe": "0.01",
+     "Return": "-38.5%"
+    }
+   ]
+  },
+  "claims": {
+   "columns": [
+    "Claim",
+    "Statement",
+    "Result"
+   ],
+   "rows": [
+    {
+     "Claim": "c1",
+     "Statement": "Rerunning the first version's rules on Alpaca bars over its window, with its eight stocks, finds at least 80% of its 54 trades (same stock, day and side).",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c2",
+     "Statement": "The screener run on Alpaca daily bars as of 2026-08-10 picks the same eight stocks as the first version.",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c3",
+     "Statement": "Fixing the three look-ahead problems lowers the mean net R per trade on the first version's 60-session window.",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c4",
+     "Statement": "On the long sample with point-in-time rules, the mean net R per trade is above zero, and the 95% day-clustered bootstrap interval excludes zero.",
+     "Result": "fails"
+    },
+    {
+     "Claim": "c5",
+     "Statement": "The breakout side beats a coin-flip side with the same entries and exits; its mean R is above the 95th percentile of the random-direction draws.",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c6",
+     "Statement": "The screener adds value; trades on that morning's watchlist earn a higher mean net R than trades on candidates left off it, and the bootstrap interval of the difference excludes zero.",
+     "Result": "fails"
+    },
+    {
+     "Claim": "c7",
+     "Statement": "The base variant's deflated Sharpe ratio across the 24-variant grid is above 0.95.",
+     "Result": "fails"
+    },
+    {
+     "Claim": "c8",
+     "Statement": "The first version's 60-session return is above the 90th percentile of rolling 60-session returns of the point-in-time strategy over 2016-2026.",
+     "Result": "holds"
+    }
+   ]
+  },
+  "first_vs_rerun": {
+   "columns": [
+    "Measure",
+    "First version (Yahoo)",
+    "Rerun (Alpaca)"
+   ],
+   "rows": [
+    {
+     "Measure": "Trades",
+     "First version (Yahoo)": "54",
+     "Rerun (Alpaca)": "44"
+    },
+    {
+     "Measure": "Win rate",
+     "First version (Yahoo)": "68.5%",
+     "Rerun (Alpaca)": "70.5%"
+    },
+    {
+     "Measure": "Mean R",
+     "First version (Yahoo)": "0.401",
+     "Rerun (Alpaca)": "0.396"
+    },
+    {
+     "Measure": "Return on $100,000",
+     "First version (Yahoo)": "23.9%",
+     "Rerun (Alpaca)": "18.8%"
+    }
+   ]
+  }
+ },
+ "data": {
+  "n_symbols": 30,
+  "n_bars": 1882483,
+  "first_day": "2016-01-04",
+  "last_day": "2026-12-30",
+  "n_late_listings": 8,
+  "late_listings": [
+   "PLTR",
+   "COIN",
+   "MARA",
+   "SOFI",
+   "ARM",
+   "UBER",
+   "CRWD",
+   "RBLX"
+  ],
+  "zero_volume_bars": 0,
+  "bad_hilo": 0,
+  "short_sessions_median": 24.0,
+  "meta": {
+   "source": "Alpaca market data API v2, consolidated (SIP) bars",
+   "symbols": [
+    "NVDA",
+    "AMD",
+    "TSLA",
+    "AAPL",
+    "MSFT",
+    "META",
+    "AMZN",
+    "GOOGL",
+    "NFLX",
+    "AVGO",
+    "PLTR",
+    "COIN",
+    "MARA",
+    "SOFI",
+    "SMCI",
+    "MSTR",
+    "ARM",
+    "MU",
+    "INTC",
+    "QCOM",
+    "UBER",
+    "SHOP",
+    "CRWD",
+    "JPM",
+    "XOM",
+    "F",
+    "DIS",
+    "BABA",
+    "NIO",
+    "RBLX"
+   ],
+   "feed": "sip",
+   "intraday": "15Min split",
+   "start": "2015-11-05",
+   "end": "2026-12-30",
+   "retrieved_utc": "2026-12-31T07:55:20+00:00"
+  }
+ },
+ "reproduce": {
+  "window_start": "2026-05-14",
+  "window_end": "2026-08-10",
+  "window_sessions": 60,
+  "size_gap_usd": 0.004623296292265877,
+  "screener_same": true,
+  "watchlist_alpaca": [
+   "AAPL",
+   "AMD",
+   "AMZN",
+   "ARM",
+   "INTC",
+   "NVDA",
+   "PLTR",
+   "TSLA"
+  ],
+  "watchlist_first": [
+   "AAPL",
+   "AMD",
+   "AMZN",
+   "ARM",
+   "INTC",
+   "NVDA",
+   "PLTR",
+   "TSLA"
+  ],
+  "screener_missing": [],
+  "screener_extra": [],
+  "n_first": 54,
+  "n_mine": 44,
+  "n_found": 44,
+  "share_found": 0.8148148148148148,
+  "n_only_mine": 0,
+  "r_corr": 0.9999520582569207,
+  "r_mad": 0.001138100683452166,
+  "mine_total_return": 0.18814700194558687,
+  "mine_mean_R": 0.3957718473769256,
+  "mine_win_rate": 0.7045454545454546,
+  "n_engine_found": 54,
+  "r_corr_engine": 0.9998486801958367,
+  "n_missing": 10,
+  "missing_rvol_min": 0.9914201960497285,
+  "missing_rvol_max": 1.047755262841162,
+  "missing_all_volume_filter": true,
+  "daily_over_session_volume": 1.2150832925576975
+ },
+ "ladder": {
+  "first_mean_R": 0.3957718473769256,
+  "pit_mean_R": -0.06407198485318405,
+  "first_return": 0.18814700194558687,
+  "pit_return": -0.06573803196102146,
+  "pit_trades": 103,
+  "pit_stocks": 13,
+  "l3_mean_R": 0.24636550963602433,
+  "l1_mean_R": -0.035918021563490665,
+  "l2_mean_R": 0.3475027600757072,
+  "window_list_names": [
+   "AMD",
+   "AMZN",
+   "ARM",
+   "AVGO",
+   "COIN",
+   "CRWD",
+   "GOOGL",
+   "INTC",
+   "MSFT",
+   "MSTR",
+   "NVDA",
+   "PLTR",
+   "QCOM",
+   "SMCI",
+   "TSLA"
+  ]
+ },
+ "long": {
+  "start": "2016-01-04",
+  "end": "2026-12-30",
+  "sessions": 2764,
+  "t_n": 4939,
+  "t_win_rate": 0.4909900789633529,
+  "t_mean_R": 0.01463394844549859,
+  "t_median_R": -0.015679514731660786,
+  "t_profit_factor": 1.0497142407274471,
+  "t_max_losing_streak": 12,
+  "ci_lo": -0.00944292286114269,
+  "ci_hi": 0.03946672443248228,
+  "n_days_with_trade": 2215,
+  "mean_ret": 0.0004849498869656957,
+  "stocks_ever_listed": 30,
+  "share_long": 0.5187284875480866,
+  "share_stop": 0.18262806236080179,
+  "share_target": 0.035027333468313424,
+  "share_close": 0.7823446041708848,
+  "gap_through_share_of_stops": 0.0,
+  "notional_median": 0.42065310381439897,
+  "notional_over_1": 0.029155699534318687,
+  "notional_over_cap": 0.3672808260781535,
+  "uncapped": {
+   "days": 2764,
+   "days_traded": 2215,
+   "total_return": 0.7075623335397436,
+   "max_drawdown": -0.29031349633802284,
+   "sharpe": 0.3550034011501811,
+   "sharpe_traded_days_only": 0.39657206220736096
+  },
+  "capped": {
+   "days": 2764,
+   "days_traded": 2215,
+   "total_return": 0.5255973690828715,
+   "max_drawdown": -0.2690109255191,
+   "sharpe": 0.3127635019425298,
+   "sharpe_traded_days_only": 0.3493812883171748
+  },
+  "spy": {
+   "days": 2764,
+   "days_traded": 2758,
+   "total_return": 2.629553793866446,
+   "max_drawdown": -0.34180657365807543,
+   "sharpe": 0.7551927001502551,
+   "sharpe_traded_days_only": 0.7560152749158648
+  },
+  "history_mean_R": 0.015581972413042837,
+  "history_ci_lo": -0.012355503486915944,
+  "history_ci_hi": 0.04264079644901845,
+  "history_n": 3977,
+  "history_sharpe": 0.3682499066416245,
+  "recent_mean_R": 0.010714726700255884,
+  "recent_ci_lo": -0.03924779500052155,
+  "recent_ci_hi": 0.062199454698504186,
+  "recent_n": 962,
+  "recent_sharpe": 0.29191554561707644,
+  "years_positive": 6,
+  "n_years": 11,
+  "mean_R_long": 0.02796615751224497,
+  "mean_R_short": 0.00026410425996883664,
+  "best_stock": "XOM",
+  "best_stock_R": 0.286601076691816,
+  "worst_stock": "F",
+  "worst_stock_R": -0.21965244503200118,
+  "stocks_positive": 15,
+  "stocks_traded": 30,
+  "mean_R_stop": -1.010181571885571,
+  "mean_R_target": 1.98819080052198,
+  "mean_R_close": 0.1655030643692547,
+  "n_entry_first": 1822,
+  "mean_R_entry_first": 0.0657224615284366,
+  "n_entry_later": 3117,
+  "mean_R_entry_later": -0.015229147748634566,
+  "share_entry_first": 0.3689005871633934,
+  "gross_mean_R": 0.033217542272563474,
+  "gross_mean_ret_bps": 8.793413859883737,
+  "breakeven_cost_bps_per_side": 4.396706929941868,
+  "return_by_cost": {
+   "bps2": 0.7075623335397436,
+   "bps5": -0.5512935780888638,
+   "bps10": -0.9515766772151752
+  }
+ },
+ "prose": {
+  "breakeven_win_rate": 0.3333333333333333,
+  "n_claims": 8,
+  "first_window_sessions": 60,
+  "late_listings": "PLTR, COIN, MARA, SOFI, ARM, UBER, CRWD, RBLX",
+  "watchlist": "AAPL, AMD, AMZN, ARM, INTC, NVDA, PLTR, TSLA",
+  "window_extra_names": "AVGO, COIN, CRWD, GOOGL, MSFT, MSTR, QCOM, SMCI",
+  "first_window_share_above": 0.013308687615526837
+ },
+ "random": {
+  "p05": -0.03357982644575263,
+  "p50": -0.016933494463981926,
+  "p95": 0.0008417552106421672,
+  "share_above_actual": 0.002,
+  "mean_R_all_long": -0.00651247325040314,
+  "mean_R_all_short": -0.026782373556472283
+ },
+ "screener_value": {
+  "off_n": 11209,
+  "off_mean_R": 0.0041625125644209815,
+  "diff": 0.010471435881077608,
+  "diff_lo": -0.015263357034884144,
+  "diff_hi": 0.035723271538783526,
+  "off_win_rate": 0.4805959496832902,
+  "years_list_beats_off": 7
+ },
+ "grid": {
+  "base": {
+   "sr_daily": 0.022363112238701913,
+   "sr0_daily": 0.021175069115050963,
+   "n_trials": 24,
+   "skew": 0.8745643508449499,
+   "kurtosis": 8.248686750621573,
+   "T": 2764,
+   "dsr": 0.5251323765398342
+  },
+  "best": {
+   "sr_daily": 0.027766236481168657,
+   "sr0_daily": 0.021175069115050963,
+   "n_trials": 24,
+   "skew": 0.5804927338875541,
+   "kurtosis": 6.821268674417708,
+   "T": 2764,
+   "dsr": 0.6364880416843657
+  },
+  "best_or": 15,
+  "best_rr": 1.5,
+  "best_filters": "on",
+  "best_sharpe": 0.4407753394402886,
+  "best_mean_R": 0.01756402039786343,
+  "n_positive_mean_R": 15,
+  "n_variants": 24,
+  "n_positive_sharpe": 15,
+  "sharpe_min": -0.10563051925032853,
+  "sharpe_max": 0.4407753394402886
+ },
+ "rolling": {
+  "n_windows": 2705,
+  "percentile_first": 0.9866913123844732,
+  "p50": 0.005640401686741736,
+  "p90": 0.1179406997688623,
+  "max": 0.36015800095942097,
+  "min": -0.2010739317951924,
+  "share_positive": 0.5319778188539741,
+  "pit_window_return": -0.06576681325204015
+ },
+ "claims": {
+  "c1": true,
+  "c2": true,
+  "c3": true,
+  "c4": false,
+  "c5": true,
+  "c6": false,
+  "c7": false,
+  "c8": true
+ },
+ "n_claims_hold": 5,
+ "example": {
+  "ticker": "TSLA",
+  "date": "2026-06-09",
+  "side": "short",
+  "R": 1.9919904584472894,
+  "or_high": 418.5,
+  "or_low": 410.81,
+  "entry": 408.778228,
+  "stop": 418.5,
+  "target": 389.33468400000004,
+  "exit": 389.4125509368,
+  "entry_time": "10:00",
+  "exit_time": "12:15"
+ }
+}

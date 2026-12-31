@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How should a day trader pick the stocks to watch, and does an opening range breakout on them pay?</title>
+<meta name="description" content="A morning stock screener and a 15-minute opening range breakout, rebuilt on eleven years of Alpaca bars with every input known at 09:45: reproduction, look-ahead fixes, baselines, costs and the deflated Sharpe ratio.">
+<!-- Generated from docs/index.template.html by tools/render.py. Every number comes from reports/results.json. -->
+<style>
+  :root { --ink: #191919; --ink2: #666666; --accent: #1d5fb0; --deep: #0f2f57; --card: #f3f6fa; --line: #dde3ea; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ecf0; --ink2: #a8b2bd; --accent: #7fb2ee; --card: #18212b; --line: #2a3644; --bg: #0f151c; }
+    figure img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1, h2, h3 { font-family: Cambria, Georgia, serif; line-height: 1.2; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: #0f2f57; color: #fff; padding: 64px 0 48px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 12px; }
+  .hero p.lead { font-size: 20px; color: #e3ecf7; max-width: 780px; margin: 0 0 26px; }
+  .hero .meta { color: #a9c4e6; font-size: 15px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: #f47230; color: #191919; }
+  .btn.ghost { border: 1.5px solid #a9c4e6; color: #fff; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding: 12px 24px; font-size: 15px; white-space: nowrap; }
+  nav.toc a { text-decoration: none; color: var(--ink2); }
+  section { padding: 48px 0 8px; }
+  section h2 { font-size: 30px; margin: 0 0 8px; }
+  p.sub { color: var(--ink2); max-width: 800px; margin-top: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 24px 0; }
+  .stat { background: var(--card); border-radius: 12px; padding: 20px; }
+  .stat .n { font-family: Cambria, Georgia, serif; font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat .l { font-weight: 700; }
+  .stat .s { color: var(--ink2); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+  th { text-align: left; background: #0f2f57; color: #fff; padding: 9px 11px; font-weight: 600; }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--ink2); font-size: 14px; margin-top: 8px; }
+  .note { background: var(--card); border-left: 4px solid #f47230; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  code { font-size: 15px; }
+  footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>How should a day trader pick the stocks to watch each morning, and does a 15-minute opening range breakout on them make money?</h1>
+    <p class="lead">My FTEC homework screener and breakout strategy, rebuilt on eleven years of Alpaca bars with every
+      input known at 09:45. The code reproduces my first version; its profit does not survive.</p>
+    <div class="btns">
+      <a class="btn primary" href="#results">See the results</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-watchlist-screener-opening-range-breakout">Code on GitHub</a>
+    </div>
+    <p class="meta">FTEC 6V96, UT Dallas MS FinTech, Spring 2026. Rebuilt after submission.</p>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#results">Results</a><a href="#screener">Screener</a><a href="#strategy">Strategy</a>
+  <a href="#lookahead">Look-ahead</a><a href="#long">Eleven years</a><a href="#baselines">Baselines</a><a href="#claims">Claims</a>
+</div></nav>
+<main class="wrap">
+<section id="results">
+  <h2>Results</h2>
+  <p class="sub">My first version turned $100,000 into ${{targets.first_version.final_equity:,.0f}} in
+    {{results.prose.first_window_sessions}} sessions. Its code reproduces on Alpaca bars; with every input fixed to what
+    was known at 09:45, the edge is about the size of trading costs.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">{{results.reproduce.n_engine_found}} / {{results.reproduce.n_first}}</div><div class="l">first-version trades reproduced</div><div class="s">R correlation {{results.reproduce.r_corr_engine:.4f}}, before the volume filter</div></div>
+    <div class="stat"><div class="n">{{results.ladder.first_mean_R:+.2f}} to {{results.ladder.pit_mean_R:+.2f}} R</div><div class="l">same 60 sessions, look-ahead fixed</div><div class="s">{{results.ladder.first_return:+.1%}} becomes {{results.ladder.pit_return:+.1%}}</div></div>
+    <div class="stat"><div class="n">{{results.long.t_mean_R:+.3f}} R</div><div class="l">per trade, 2016 to 2026</div><div class="s">{{results.long.t_n:,}} trades, 95% interval {{results.long.ci_lo:+.3f}} to {{results.long.ci_hi:+.3f}}</div></div>
+    <div class="stat"><div class="n">{{results.long.breakeven_cost_bps_per_side:.1f}} bps</div><div class="l">break-even cost per side</div><div class="s">at 5 bps the eleven years end at {{results.long.return_by_cost.bps5:+.0%}}</div></div>
+  </div>
+  <figure><img src="figures/fig4_equity.png" alt="Growth of one dollar, point-in-time ORB against SPY"><figcaption>Point-in-time screener and breakout, 1% risk per trade, against SPY's price.</figcaption></figure>
+</section>
+<section id="screener">
+  <h2>How the stocks are picked</h2>
+  <p class="sub">Each morning, from data through the prior close: price ${{config.first_version.screener.price_min:.0f}} to
+    ${{config.first_version.screener.price_max:.0f}}, 20-day dollar volume above ${{config.first_version.screener.dollar_volume_min_musd:.0f}}M,
+    14-day ATR above {{config.first_version.screener.atr_pct_min:.0f}}% of price; rank half on volume, half on ATR; keep
+    the top {{config.first_version.screener.watchlist_size}}. On {{results.reproduce.window_end}} it picks {{results.prose.watchlist}}.</p>
+  <figure><img src="figures/fig1_screener.png" alt="Screener scatter of ATR against dollar volume"></figure>
+</section>
+<section id="strategy">
+  <h2>The strategy</h2>
+  <p class="sub">The 09:30 bar sets the range. Enter on the first close outside it, stop at the other side, target at
+    {{config.first_version.strategy.reward_risk:.0f}} R, out at the close. Skip narrow, very wide and quiet days.</p>
+  <figure><img src="figures/fig2_example_trade.png" alt="One short breakout trade drawn on its day"></figure>
+</section>
+<section id="lookahead">
+  <h2>Three inputs my first version could not have known</h2>
+  <p class="sub">The whole day's volume, ATR and volume that include the trading day, and a watchlist chosen at the end.
+    The volume filter does most of the damage: fixing it alone gives {{results.ladder.l1_mean_R:+.3f}} R.</p>
+  <div class="scroll">{{htmltable:ladder}}</div>
+  <figure><img src="figures/fig3_lookahead.png" alt="Mean R for each look-ahead fix"></figure>
+</section>
+<section id="long">
+  <h2>Eleven years, point in time</h2>
+  <div class="scroll">{{htmltable:periods}}</div>
+  <div class="scroll">{{htmltable:costs}}</div>
+  <figure><img src="figures/fig7_rolling60.png" alt="Distribution of 60-session returns"><figcaption>My first version's 60 sessions sit at the {{results.rolling.percentile_first:.1%}} point of all windows.</figcaption></figure>
+</section>
+<section id="baselines">
+  <h2>Baselines and variants</h2>
+  <p class="sub">The breakout side beats a coin-flip side ({{results.random.share_above_actual:.1%}} of draws do as well).
+    Stocks left off the list do about as well as the list ({{results.screener_value.off_mean_R:+.3f}} R). The best of 24
+    variants has a deflated Sharpe ratio of {{results.grid.best.dsr:.2f}}.</p>
+  <figure><img src="figures/fig6_random_side.png" alt="Coin-flip side distribution"></figure>
+  <figure><img src="figures/fig5_by_year.png" alt="Mean R by year, watchlist against the rest"></figure>
+  <figure><img src="figures/fig8_grid.png" alt="Sharpe ratio of the 24 variants"></figure>
+</section>
+<section id="claims"><h2>Claims registered before the analysis</h2><div class="scroll">{{htmltable:claims}}</div></section>
+</main>
+<footer><div class="wrap">Shubham Oza. Every number on this page is rendered from reports/results.json.</div></footer>
+</body>
+</html>
